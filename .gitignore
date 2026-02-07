@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .env
 .DS_Store
-src/models/hand_landmarker.task
+Workspace/src/models/hand_landmarker.task
+Workspace/src/models/
