@@ -79,6 +79,8 @@ def main():
         min_tracking_confidence=0.6,
     )
     landmarker = vision.HandLandmarker.create_from_options(options)
+    last_time = time.monotonic()
+    fps = 0.0
 
     try:
         while True:
@@ -105,12 +107,28 @@ def main():
                         y = int(landmark.y * frame.shape[0])
                         cv2.circle(frame, (x, y), 4, (0, 255, 255), -1)
 
+            now = time.monotonic()
+            dt = now - last_time
+            if dt > 0:
+                fps = 1.0 / dt
+            last_time = now
+
             cv2.putText(
                 frame,
                 f"Fingers: {total_fingers}",
                 (20, 40),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 1,
+                (0, 255, 0),
+                2,
+                cv2.LINE_AA,
+            )
+            cv2.putText(
+                frame,
+                f"FPS: {fps:.1f}",
+                (20, 70),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
                 (0, 255, 0),
                 2,
                 cv2.LINE_AA,
