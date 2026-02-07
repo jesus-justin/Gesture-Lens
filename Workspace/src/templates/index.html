@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gesture Lens</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">Real-time Vision</p>
+          <h1>Gesture Lens</h1>
+          <p class="lead">
+            Live hand tracking and finger counting right from your laptop camera.
+          </p>
+          <div class="pill-row">
+            <span class="pill">OpenCV</span>
+            <span class="pill">MediaPipe</span>
+            <span class="pill">AI Landmarks</span>
+          </div>
+        </div>
+        <div class="hero__panel">
+          <div class="panel__header">
+            <div class="status-dot"></div>
+            <span>Live Camera</span>
+          </div>
+          <div class="panel__body">
+            <img
+              class="video"
+              src="/video_feed"
+              alt="Live camera feed"
+            />
+          </div>
+          <div class="panel__footer">
+            <span>Tip: press Q in the terminal to stop the server.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
