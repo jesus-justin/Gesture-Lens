@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gesture Lens - Camera</title>
+    <link rel="stylesheet" href="/Gesture-Lens/Workspace/src/static/styles.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">Live Session</p>
+          <h1>Camera Feed</h1>
+          <p class="lead">
+            Keep your hand within the frame to see landmarks and finger count.
+          </p>
+          <div class="button-row">
+            <a class="cta" href="http://localhost/Gesture-Lens/Workspace/src/templates/index.html">Back to Home</a>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Real-time</span>
+            <span class="pill">Landmarks</span>
+            <span class="pill">Finger Count</span>
+          </div>
+        </div>
+        <div class="hero__panel">
+          <div class="panel__header">
+            <div class="status-dot"></div>
+            <span>Live Camera</span>
+          </div>
+          <div class="panel__body">
+            <img class="video" src="/video_feed" alt="Live camera feed" />
+          </div>
+          <div class="panel__footer">
+            <span>Tip: press Q in the terminal to stop the server.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
