@@ -4,34 +4,60 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gesture Lens</title>
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/Gesture-Lens/Workspace/src/static/styles.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+    />
   </head>
   <body>
     <main class="page">
       <section class="hero">
         <div class="hero__text">
           <p class="eyebrow">Real-time Vision</p>
-          <h1>Gesture Lens</h1>
+          <h1>
+            Gesture Lens
+            <span class="title-glow">Interface</span>
+          </h1>
           <p class="lead">
-            Live hand tracking and finger counting right from your laptop camera.
+            AI hand tracking and finger counting from your laptop camera, rendered
+            as a live control surface.
           </p>
+          <div class="button-row">
+            <a class="cta" href="http://127.0.0.1:5000/camera">Launch Live</a>
+            <a class="ghost" href="http://127.0.0.1:5000/camera">View Camera</a>
+          </div>
           <div class="pill-row">
             <span class="pill">OpenCV</span>
             <span class="pill">MediaPipe</span>
             <span class="pill">AI Landmarks</span>
+            <span class="pill">Real-time</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <p class="stat__label">Latency</p>
+              <p class="stat__value">Low</p>
+            </div>
+            <div class="stat">
+              <p class="stat__label">Hands</p>
+              <p class="stat__value">Up to 2</p>
+            </div>
+            <div class="stat">
+              <p class="stat__label">Modes</p>
+              <p class="stat__value">Live</p>
+            </div>
           </div>
         </div>
         <div class="hero__panel">
           <div class="panel__header">
             <div class="status-dot"></div>
-            <span>Live Camera</span>
+            <span>Camera Module</span>
           </div>
           <div class="panel__body">
-            <img
-              class="video"
-              src="/video_feed"
-              alt="Live camera feed"
-            />
+            <div class="video video--placeholder">
+              Camera ready. Click "Launch Live" to begin.
+            </div>
           </div>
           <div class="panel__footer">
             <span>Tip: press Q in the terminal to stop the server.</span>
