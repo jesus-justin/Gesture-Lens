@@ -11,6 +11,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 app = Flask(__name__)
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 MODEL_URL = "https://storage.googleapis.com/mediapipe-assets/hand_landmarker.task"
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "hand_landmarker.task"
@@ -191,6 +192,11 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/camera")
+def camera():
+    return render_template("camera.html")
+
+
 @app.route("/video_feed")
 def video_feed():
     return Response(
@@ -200,4 +206,4 @@ def video_feed():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=True)
